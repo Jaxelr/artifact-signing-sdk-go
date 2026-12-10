@@ -116,6 +116,6 @@ func (c *TimestampClient) Timestamp(ctx context.Context, data []byte, options *T
 	return &TimestampResult{
 		Time:         tsResp.Time,
 		SerialNumber: tsResp.SerialNumber.String(),
-		RawToken:     respBytes,
+		RawToken:     tsResp.RawToken,
 	}, nil
 }
