@@ -113,6 +113,12 @@ func (c *TimestampClient) Timestamp(ctx context.Context, data []byte, options *T
 		return nil, fmt.Errorf("failed to parse timestamp response: %w", err)
 	}
 
+	hasher := hash.New()
+	hasher.Write(data)
+	if tsResp.HashAlgorithm != hash || !bytes.Equal(tsResp.HashedMessage, hasher.Sum(nil)) {
+		return nil, fmt.Errorf("timestamp response message imprint does not match request")
+	}
+
 	return &TimestampResult{
 		Time:         tsResp.Time,
 		SerialNumber: tsResp.SerialNumber.String(),
