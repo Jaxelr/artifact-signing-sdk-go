@@ -76,7 +76,7 @@ func main() {
 	// Timestamp the signature using Microsoft's TSA (recommended for production)
 	tsClient := codesigning.NewTimestampClient("", nil) // Uses DefaultMicrosoftTSAURL
 	tsResult, err := tsClient.Timestamp(ctx, resp.Signature, &codesigning.TimestampOptions{
-		RequestCertificates: true,
+		RequestCertificates: to.Ptr(true),
 	})
 	if err != nil {
 		log.Fatalf("failed to timestamp signature: %v", err)
